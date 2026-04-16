@@ -16,41 +16,4 @@ export async function buscarPalavras(quantidade = 6) {
     }
 }
 
-export async function salvarPartida(partida) {
-    try {
-        const response = await fetch(`${URL}/api/salvar.php`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(partida),
-        });
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(`Erro ${response.status}: ${data.erro || "Falha ao salvar"}`);
-        }
-
-        return data;
-    } catch (error) {
-        console.log("Erro ao salvar partida:", error);
-        throw error;
-    }
-}
-
-export async function buscarRanking() {
-    try {
-        const response = await fetch(`${URL}/api/ranking.php`);
-
-        if (!response.ok) {
-            throw new Error(`Erro ${response.status}`);
-        }
-
-        const data = await response.json();
-        return data.ranking || [];
-    } catch (error) {
-        console.log("Erro ao buscar ranking:", error);
-        return [];
-    }
-}
