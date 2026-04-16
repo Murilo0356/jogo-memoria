@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="light">
+<head>
+    <title>Jogo da Memória</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/index.css" rel="stylesheet">
+</head>
+<body>
+    <div class="pagina">
+        <header class="topo">
+            <div class="topo-textos">
+                <h1>Jogo da Memória</h1>
+                <span id="tentativas" class="status">Tentativas: 0</span>
+            </div>
+
+            <div class="topo-botoes">
+                <button id="btnReiniciar">Reiniciar</button>
+                <button id="btnAlterarTema">Alterar Tema</button>
+            </div>
+        </header>
+
+        <main class="area-jogo">
+            <div class="box tabuleiro-box">
+                <h2>Tabuleiro</h2>
+
+                <div class="board-container">
+                    <div id="board" class="board"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

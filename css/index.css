@@ -1,0 +1,233 @@
+:root {
+    --fundo: linear-gradient(135deg, #f8f5ff, #ede7ff);
+    --fundo-secundario: #ffffffcc;
+    --superficie-card: #ffffff;
+    --texto: #2d1f46;
+    --texto-suave: #6d5d88;
+    --roxo-principal: #7c3aed;
+    --roxo-escuro: #5b21b6;
+    --roxo-claro: #ede9fe;
+    --borda: #ddd6fe;
+    --sombra: 0 10px 30px rgba(91, 33, 182, 0.12);
+    --sucesso: #16a34a;
+    --erro: #dc2626;
+}
+
+html[data-theme="dark"] {
+    --fundo: linear-gradient(135deg, #16121f, #0c0a13);
+    --fundo-secundario: #211a30cc;
+    --superficie-card: #1c1628;
+    --texto: #f4efff;
+    --texto-suave: #bbaed6;
+    --roxo-principal: #a855f7;
+    --roxo-escuro: #9333ea;
+    --roxo-claro: #312045;
+    --borda: #3b2b57;
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --sucesso: #22c55e;
+    --erro: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fundo);
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+}
+
+.pagina {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--fundo-secundario);
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    padding: 20px 24px;
+    box-shadow: var(--sombra);
+    backdrop-filter: blur(10px);
+    margin-bottom: 24px;
+}
+
+.topo h1 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+}
+
+.status {
+    font-weight: bold;
+    color: var(--texto-suave);
+    letter-spacing: 1px;
+}
+
+.topo-botoes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+button {
+    border: none;
+    cursor: pointer;
+    background: var(--roxo-principal);
+    font-weight: bold;
+    padding: 12px 18px;
+    border-radius: 12px;
+    color: white;
+    transition: all 0.2s ease-in-out;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background: var(--roxo-escuro);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.25);
+}
+
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+    background: var(--superficie-card);
+    color: var(--texto);
+    outline: none;
+    font-size: 0.95rem;
+}
+
+input:focus {
+    border-color: var(--roxo-principal);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+
+.conteudo {
+    display: grid;
+    grid-template-columns: 280px 1fr 320px;
+    gap: 20px;
+    align-items: start;
+}
+
+.painel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.box {
+    background: var(--fundo-secundario);
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: var(--sombra);
+    backdrop-filter: blur(10px);
+}
+
+.box h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.descricao {
+    color: var(--texto-suave);
+}
+
+
+.area-jogo {
+    display: flex;
+    justify-content: center;
+}
+
+.tabuleiro-box {
+    width: 100%;
+}
+
+.board-container {
+    background: var(--superficie-card);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+
+.card {
+    height: 95px;
+    font-size: 1rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--roxo-principal), var(--roxo-escuro));
+    color: white;
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.18);
+    word-break: break-word;
+    padding: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.card:hover {
+    background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo-principal));
+    transform: translateY(-2px);
+}
+
+.card.selecionado {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.card.acertou {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    cursor: default;
+}
+
+
+.mensagem.sucesso {
+    color: var(--sucesso);
+    font-weight: bold;
+}
+
+.mensagem.erro {
+    color: var(--erro);
+    font-weight: bold;
+}
+
+@media (max-width: 1100px) {
+    .conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .area-jogo {
+        order: -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        height: 85px;
+        font-size: 0.9rem;
+    }
+}
